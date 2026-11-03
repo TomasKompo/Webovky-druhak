@@ -198,3 +198,44 @@ Ve složce `5_hod` lze server spustit příkazem:
 ```bash
 npm start
 ```
+
+## 6_hod
+
+Ve složce `6_hod` jsem navázal na předchozí hodinu a upravil přihlašovací aplikaci tak, aby byla přehledně rozdělena do více souborů.
+
+### Co jsem se naučil
+
+- rozdělit program do více souborů,
+- exportovat a importovat vlastní funkce pomocí `export` a `import`,
+- oddělit nastavení serveru od logiky registrace a přihlášení,
+- logovat registraci a úspěšné i neúspěšné přihlášení do terminálu,
+- pracovat s HTTP metodami `GET` a `POST`,
+- popsat komunikaci mezi klientem a serverem.
+
+### Co jsem vytvořil
+
+- **Hlavní server:** Soubor `index.js` nastavuje Express aplikaci, databázi, middleware a jednotlivé endpointy.
+- **Registraci:** Soubor `register.js` obsahuje funkci `registerUser`, která zahashuje heslo a uloží nového uživatele do databáze.
+- **Přihlášení:** Soubor `login.js` obsahuje funkci `loginUser`, která vyhledá uživatele a porovná zadané heslo s uloženým hashem.
+- **Logování:** Server vypisuje do terminálu informace o registraci a o úspěšném nebo neúspěšném přihlášení.
+- **Čtyři endpointy:** Aplikace obsahuje `GET /login`, `POST /login`, `GET /register` a `POST /register`.
+
+### Použité nové postupy
+
+Prohlížeč funguje jako klient, který posílá HTTP požadavky na Express server. Server podle adresy a HTTP metody spustí odpovídající endpoint, zpracuje data z formuláře a případně komunikuje s databází. Potom odešle klientovi HTML stránku, přesměrování nebo zprávu s výsledkem.
+
+Logika registrace a přihlášení je uložená v samostatných souborech. Díky tomu `index.js` obsahuje hlavně nastavení serveru a routy, zatímco `register.js` a `login.js` řeší práci s uživatelskými údaji.
+
+### Spuštění
+
+Ve složce `6_hod` lze server spustit příkazem:
+
+```bash
+node index.js
+```
+
+Po spuštění je aplikace dostupná na adrese:
+
+```text
+http://localhost:3000
+```
