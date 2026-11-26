@@ -239,3 +239,35 @@ Po spuštění je aplikace dostupná na adrese:
 ```text
 http://localhost:3000
 ```
+
+## 7_hod
+
+Ve složce `7_hod` jsem navázal na Express server a naučil se používat šablonovací systém EJS pro generování HTML stránek s dynamickými daty.
+
+### Co jsem se naučil
+
+- používat EJS jako šablonovací systém pro HTML,
+- vkládat do stránky hodnoty pomocí `<%= ... %>`,
+- spouštět JavaScript uvnitř šablony pomocí `<% ... %>`,
+- vkládat HTML nebo další šablonu pomocí `<%- ... %>`,
+- předávat data z Express routy do šablony přes `res.render()`,
+- vytvářet opakující se HTML prvky pomocí cyklu v EJS,
+- rozdělit šablonu na části a vložit je pomocí `include()`.
+
+### Co jsem vytvořil
+
+- **Profil uživatele:** Stránka zobrazuje jméno a příjmení předaná ze serveru.
+- **Seznam majetku:** Položky z pole uživatele se vypisují do seznamu a jejich počet se zobrazuje na stránce.
+- **Navigační partial:** Navigace je uložená samostatně v `views/partial/nav.ejs` a vkládá se do hlavní šablony.
+
+### Použité nové postupy
+
+Express route předá objekt `uzivatel` do šablony `index.ejs`. V šabloně se jeho vlastnosti vypisují pomocí EJS značek a metoda `forEach` vytvoří `<li>` prvek pro každou položku majetku. Oddělená navigace se vkládá pomocí `<%- include("partial/nav.ejs") %>`.
+
+### Spuštění
+
+Ve složce `7_hod` lze server spustit příkazem:
+
+```bash
+npx nodemon index.js
+```

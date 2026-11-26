@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osobní profil</title>
+</head>
+<body>
+    <%- include("partial/nav.ejs") %>
+
+    <main>
+        <section id="profil">
+            <h1>Osobní profil</h1>
+            <p>Jmenuji se <strong><%= uzivatel.jmeno %> <%= uzivatel.prijmeni %></strong>.</p>
+        </section>
+
+        <section id="majetek">
+            <h2>Můj majetek</h2>
+            <p>Počet věcí: <%= uzivatel.majetek.length %></p>
+            <ul>
+                <% uzivatel.majetek.forEach((vec) => { %>
+                    <li><%= vec %></li>
+                <% }) %>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>
